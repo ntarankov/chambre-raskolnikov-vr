@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La chambre de Raskolnikov</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <script src="lib/aframe-v1.6.0.min.js"></script>
+  <script src="scripts/textes.js"></script>
+  <script src="scripts/main.js"></script>
+</head>
+<body>
+
+  <div id="accueil">
+    <div class="carte">
+      <h1>La chambre de Raskolnikov</h1>
+      <p class="sous-titre">D'après <i>Crime et Châtiment</i> de Dostoïevski (1866)</p>
+      <p>Vous êtes dans la petite chambre de Raskolnikov, sous le toit d'un immeuble de Saint-Pétersbourg.</p>
+      <p><b>Regardez un objet pendant deux secondes</b> (le point au centre de l'écran) pour entendre un passage du roman. Six objets sont à découvrir.</p>
+      <p class="petit">Sur ordinateur : cliquez-glissez pour tourner la tête. Sur téléphone : bougez le téléphone, ou utilisez le bouton VR avec un casque. Mettez des écouteurs.</p>
+      <button id="entrer">Entrer dans la chambre</button>
+    </div>
+  </div>
+  <div id="compteur">Souvenirs : 0 / 6</div>
+
+  <a-scene renderer="colorManagement: true; antialias: true" background="color: #0b0a08" fog="type: exponential; color: #1a150e; density: 0.08">
+
+    <a-assets>
+      <img id="tex-mur" src="assets/textures/papier-peint.jpg">
+      <img id="tex-sol" src="assets/textures/parquet.jpg">
+      <img id="tex-plafond" src="assets/textures/plafond.jpg">
+      <img id="tex-tissu" src="assets/textures/tissu-sofa.jpg">
+    </a-assets>
+    <a-entity light="type: ambient; color: #6e5a3e; intensity: 0.38"></a-entity>
+    <a-entity light="type: point; color: #ffb35c; intensity: 1.3; distance: 4; decay: 1.8" position="0.9 1.35 -0.6"></a-entity>
+    <a-entity light="type: point; color: #c8a46a; intensity: 0.5; distance: 3" position="-0.3 1.9 0.8"></a-entity>
+    <a-plane rotation="-90 0 0" width="2.4" height="4.4" material="src: #tex-sol; repeat: 2 4; roughness: 0.9"></a-plane>
+    <a-plane position="0 2.1 0" rotation="90 0 0" width="2.4" height="4.4" material="src: #tex-plafond; repeat: 2 3; roughness: 1"></a-plane>
+    <a-plane position="0 1.05 -2.2" width="2.4" height="2.1" material="src: #tex-mur; repeat: 2 2; roughness: 1"></a-plane>
+    <a-plane position="0 1.05 2.2" rotation="0 180 0" width="2.4" height="2.1" material="src: #tex-mur; repeat: 2 2; roughness: 1"></a-plane>
+    <a-plane position="-1.2 1.05 0" rotation="0 90 0" width="4.4" height="2.1" material="src: #tex-mur; repeat: 4 2; roughness: 1"></a-plane>
+    <a-plane position="1.2 1.05 -1.6" rotation="0 -90 0" width="1.2" height="2.1" material="src: #tex-mur; repeat: 1 2; roughness: 1"></a-plane>
+    <a-plane position="1.2 1.05 1.0" rotation="0 -90 0" width="2.4" height="2.1" material="src: #tex-mur; repeat: 2 2; roughness: 1"></a-plane>
+    <a-plane position="1.2 0.475 -0.6" rotation="0 -90 0" width="0.8" height="0.95" material="src: #tex-mur; repeat: 0.7 0.9; roughness: 1"></a-plane>
+    <a-plane position="1.2 1.875 -0.6" rotation="0 -90 0" width="0.8" height="0.45" material="src: #tex-mur; repeat: 0.7 0.4; roughness: 1"></a-plane>
+    <a-entity souvenir="fenetre" position="1.22 1.3 -0.6">
+      <a-plane rotation="0 -90 0" width="0.8" height="0.7" material="shader: flat; color: #e9a85a"></a-plane>
+      <a-box position="-0.01 0 0" rotation="0 -90 0" width="0.04" height="0.7" depth="0.03" color="#4a3420"></a-box>
+      <a-box position="-0.01 0 0" rotation="0 -90 0" width="0.8" height="0.04" depth="0.03" color="#4a3420"></a-box>
+      <a-box position="-0.03 -0.37 0" rotation="0 -90 0" width="0.9" height="0.04" depth="0.12" color="#5a4128"></a-box>
+    </a-entity>
+    <a-entity souvenir="sofa" position="-0.82 0 -0.7">
+      <a-box position="0 0.22 0" width="0.75" height="0.44" depth="2.0" material="src: #tex-tissu; repeat: 1 3; roughness: 1"></a-box>
+      <a-box position="-0.3 0.62 0" width="0.15" height="0.45" depth="2.0" material="src: #tex-tissu; repeat: 1 3; roughness: 1"></a-box>
+      <a-box position="0 0.55 -0.95" width="0.75" height="0.25" depth="0.12" material="src: #tex-tissu; roughness: 1"></a-box>
+      <a-box position="0 0.55 0.95" width="0.75" height="0.25" depth="0.12" material="src: #tex-tissu; roughness: 1"></a-box>
+      <a-box position="0.05 0.47 0.2" rotation="0 8 3" width="0.55" height="0.06" depth="0.9" color="#2c2a28"></a-box>
+      <a-box position="0 0.5 -0.75" rotation="0 0 6" width="0.4" height="0.1" depth="0.3" color="#8d8270"></a-box>
+    </a-entity>
+    <a-box position="-0.15 0.53 -0.75" width="0.45" height="0.04" depth="0.6" color="#6b4a2c"></a-box>
+    <a-cylinder position="-0.33 0.26 -0.99" radius="0.02" height="0.52" color="#5a3d23"></a-cylinder>
+    <a-cylinder position="0.03 0.26 -0.99" radius="0.02" height="0.52" color="#5a3d23"></a-cylinder>
+    <a-cylinder position="-0.33 0.26 -0.51" radius="0.02" height="0.52" color="#5a3d23"></a-cylinder>
+    <a-cylinder position="0.03 0.26 -0.51" radius="0.02" height="0.52" color="#5a3d23"></a-cylinder>
+    <a-entity souvenir="theiere" position="-0.2 0.55 -0.9">
+      <a-sphere position="0 0.07 0" radius="0.07" scale="1 0.85 1" color="#7c5a3a" roughness="0.4"></a-sphere>
+      <a-cylinder position="0.085 0.08 0" rotation="0 0 -55" radius="0.012" height="0.09" color="#7c5a3a"></a-cylinder>
+      <a-torus position="-0.075 0.08 0" radius="0.03" radius-tubular="0.007" color="#7c5a3a"></a-torus>
+      <a-cylinder position="0 0.135 0" radius="0.03" height="0.015" color="#5e4128"></a-cylinder>
+      <a-box position="0.12 0.01 0.07" width="0.025" height="0.02" depth="0.025" color="#d9c27a"></a-box>
+      <a-box position="0.15 0.01 0.05" rotation="0 30 0" width="0.025" height="0.02" depth="0.025" color="#d9c27a"></a-box>
+    </a-entity>
+    <a-entity souvenir="lettre" position="-0.08 0.556 -0.6">
+      <a-box rotation="0 -12 0" width="0.16" height="0.006" depth="0.11" color="#e6dcc4"></a-box>
+      <a-box position="0.01 0.005 0" rotation="0 -12 0" width="0.03" height="0.004" depth="0.03" color="#8a2a20"></a-box>
+    </a-entity>
+    <a-box position="0.78 0.71 -1.88" width="0.8" height="0.04" depth="0.55" color="#5f6b55"></a-box>
+    <a-box position="0.78 0.35 -1.88" width="0.72" height="0.7" depth="0.48" color="#4f5a47"></a-box>
+    <a-entity souvenir="livres" position="0.78 0.73 -1.9">
+      <a-box position="-0.2 0.04 0" width="0.22" height="0.08" depth="0.3" color="#6d4b3a"></a-box>
+      <a-box position="-0.19 0.105 0.01" rotation="0 10 0" width="0.2" height="0.05" depth="0.28" color="#4b5a64"></a-box>
+      <a-box position="-0.21 0.15 -0.01" rotation="0 -6 0" width="0.18" height="0.04" depth="0.26" color="#7a6a4a"></a-box>
+      <a-box position="0.12 0.01 0.05" rotation="0 20 0" width="0.2" height="0.012" depth="0.28" color="#cfc4a6"></a-box>
+      <a-box position="0.15 0.022 0.02" rotation="0 -8 0" width="0.2" height="0.012" depth="0.28" color="#bdb193"></a-box>
+    </a-entity>
+    <a-entity position="0.55 0 -1.3" rotation="0 200 0">
+      <a-box position="0 0.44 0" width="0.4" height="0.04" depth="0.4" color="#5a3d23"></a-box>
+      <a-box position="0 0.7 -0.18" width="0.4" height="0.45" depth="0.03" color="#5a3d23"></a-box>
+      <a-cylinder position="-0.17 0.21 -0.17" radius="0.018" height="0.42" color="#4a311b"></a-cylinder>
+      <a-cylinder position="0.17 0.21 -0.17" radius="0.018" height="0.42" color="#4a311b"></a-cylinder>
+      <a-cylinder position="-0.17 0.21 0.17" radius="0.018" height="0.42" color="#4a311b"></a-cylinder>
+      <a-cylinder position="0.17 0.19 0.17" radius="0.018" height="0.38" color="#4a311b"></a-cylinder>
+    </a-entity>
+    <a-entity position="0.85 0 0.9" rotation="0 -100 0">
+      <a-box position="0 0.44 0" width="0.4" height="0.04" depth="0.4" color="#5a3d23"></a-box>
+      <a-box position="0 0.7 -0.18" width="0.4" height="0.45" depth="0.03" color="#5a3d23"></a-box>
+      <a-cylinder position="-0.17 0.21 -0.17" radius="0.018" height="0.42" color="#4a311b"></a-cylinder>
+      <a-cylinder position="0.17 0.21 -0.17" radius="0.018" height="0.42" color="#4a311b"></a-cylinder>
+      <a-cylinder position="-0.17 0.21 0.17" radius="0.018" height="0.42" color="#4a311b"></a-cylinder>
+      <a-cylinder position="0.17 0.21 0.17" radius="0.018" height="0.42" color="#4a311b"></a-cylinder>
+    </a-entity>
+    <a-entity position="-0.7 0 1.7" rotation="8 30 4">
+      <a-box position="0 0.44 0" width="0.4" height="0.04" depth="0.4" color="#5a3d23"></a-box>
+      <a-box position="0 0.7 -0.18" width="0.4" height="0.45" depth="0.03" color="#5a3d23"></a-box>
+      <a-cylinder position="-0.17 0.21 -0.17" radius="0.018" height="0.42" color="#4a311b"></a-cylinder>
+      <a-cylinder position="0.17 0.21 -0.17" radius="0.018" height="0.42" color="#4a311b"></a-cylinder>
+      <a-cylinder position="-0.17 0.21 0.17" radius="0.018" height="0.42" color="#4a311b"></a-cylinder>
+    </a-entity>
+    <a-entity souvenir="porte" position="0.45 0 2.18">
+      <a-box position="0 0.95 0" width="0.8" height="1.9" depth="0.05" color="#4b3522"></a-box>
+      <a-box position="0 1.4 -0.03" width="0.6" height="0.7" depth="0.01" color="#55402b"></a-box>
+      <a-box position="0 0.6 -0.03" width="0.6" height="0.7" depth="0.01" color="#55402b"></a-box>
+      <a-sphere position="0.3 0.95 -0.05" radius="0.025" color="#9a8255" metalness="0.6"></a-sphere>
+    </a-entity>
+    <a-entity id="joueur" position="0.15 0 1.2">
+      <a-camera look-controls="magicWindowTrackingEnabled: true" wasd-controls="enabled: false">
+        <a-cursor fuse="true" fuse-timeout="1800" raycaster="objects: .souvenir; far: 6"
+                  position="0 0 -0.6" geometry="radiusInner: 0.006; radiusOuter: 0.01"
+                  material="color: #f2ead8; opacity: 0.8"
+                  animation__fuse="property: scale; startEvents: fusing; from: 1 1 1; to: 2.2 2.2 2.2; dur: 1800"
+                  animation__retour="property: scale; startEvents: mouseleave, click; to: 1 1 1; dur: 150"></a-cursor>
+        <a-plane id="panneau" panneau position="0 -0.34 -0.95" width="0.96" height="0.5625"
+                 material="shader: flat; side: double; transparent: true"></a-plane>
+      </a-camera>
+    </a-entity>
+
+  </a-scene>
+</body>
+</html>
