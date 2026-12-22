@@ -1,0 +1,67 @@
+body {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#accueil {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(12, 10, 7, 0.92);
+  color: #f2ead8;
+  transition: opacity 0.6s;
+}
+
+#accueil.cache {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carte {
+  max-width: 560px;
+  padding: 32px;
+  line-height: 1.5;
+}
+
+.carte h1 {
+  margin: 0 0 4px;
+  font-size: 34px;
+  color: #e8c77a;
+}
+
+.sous-titre {
+  margin-top: 0;
+  color: #b8aa8c;
+}
+
+.petit {
+  font-size: 14px;
+  color: #b8aa8c;
+}
+
+#entrer {
+  margin-top: 12px;
+  padding: 12px 26px;
+  font: inherit;
+  font-size: 18px;
+  color: #1a140c;
+  background: #e8c77a;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#compteur {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  z-index: 5;
+  padding: 6px 12px;
+  font-size: 15px;
+  color: #f2ead8;
+  background: rgba(20, 16, 10, 0.6);
+  border-radius: 4px;
+}
